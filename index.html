@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حلويات للجميع | موقع ثلاثي الأبعاد</title>
+    <meta name="description" content="أجواء حلويات ثلاثية الأبعاد تفاعلية. اختر حلوتك المفضلة من متجرنا">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">حلويات للجميع</div>
+            <nav class="nav-links" aria-label="التنقل الرئيسي">
+                <a href="#home">الرئيسية</a>
+                <a href="#products">المنتجات</a>
+                <a href="#about">عن المتجر</a>
+                <a href="#contact">اتصل بنا</a>
+            </nav>
+            <div class="header-actions">
+                <button id="cartBtn" class="cart-btn" aria-label="السلة">
+                    سلة التسوق <span id="cartCount" class="cart-badge">0</span>
+                </button>
+                <button id="themeToggle" class="theme-btn" aria-label="تغيير السمة">🌙</button>
+            </div>
+        </div>
+    </header>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span>استمتع بألوان</span><br>
+                <span class="highlight">حلويات ثلاثية الأبعاد</span>
+            </h1>
+            <p class="hero-subtitle">مجموعة مختارة من أجمل الحلويات المصنوعة بعناية وتقديمها في مساحة تفاعلية ثلاثية الأبعاد.</p>
+            <div class="hero-cta">
+                <a href="#products" class="btn btn-primary">اطلب الآن</a>
+                <a href="#products" class="btn btn-outline">استعرض المنتجات</a>
+            </div>
+        </div>
+        <div class="hero-canvas-wrap" id="heroCanvasWrap">
+            <canvas id="heroCanvas"></canvas>
+            <div class="canvas-overlay"></div>
+        </div>
+        <div class="hero-scroll">اسحب للأسفل ↓</div>
+    </section>
+    <section id="products" class="products section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">منتجاتنا <span class="dot">.</span></h2>
+                <p class="section-desc">اختر من تشكيلة واسعة من الحلويات ثلاثية الأبعاد.</p>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+    </section>
+    <section id="about" class="about section bg-alt">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2>عن متجرنا</h2>
+                <p>نؤمن بأن كل قطعة من الحلويات تحكي قصة. في متجر "حلويات للجميع" ندمج بين الحرفية التقليدية والتقنية الحديثة لإنتاج تجارب بصرية وطعم لا تُنسى.</p>
+                <ul class="features-list">
+                    <li><span class="check">✓</span> مكونات طبيعية وعالية الجودة</li>
+                    <li><span class="check">✓</span> تصميم ثلاثي الأبعاد تفاعلي</li>
+                    <li><span class="check">✓</span> التوصيل rápido لجميع المناطق</li>
+                    <li><span class="check">✓</span> دعم عملاء على مدار الساعة</li>
+                </ul>
+            </div>
+            <div class="about-visual">
+                <div class="candy-card featured">
+                    <div class="card-3d" id="aboutCard"></div>
+                    <div class="card-label">قم بتدوير البطاقة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="contact section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">اتصل بنا</h2>
+                <p class="section-desc">لأي استفسار أو طلب خاص، يسعدنا تواصلك معنا.</p>
+            </div>
+            <div class="contact-wrapper">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" placeholder="أدخل اسمك" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="بريدك الإلكتروني" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">رسالتك</label>
+                        <textarea id="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">إرسال الرسالة</button>
+                </form>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <div><strong>العنوان</strong><p>شارع الحلويات، مدينة السكر، المملكة العربية السعودية</p></div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <div><strong>الهاتف</strong><p>+966 50 123 4567</p></div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">✉️</span>
+                        <div><strong>البريد الإلكتروني</strong><p>info@sweets3d.example</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">حلويات للجميع</div>
+            <p class="footer-text">جميع الحقوق محفوظة &copy; <span id="year"></span> موقع الحلويات ثلاثية الأبعاد.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="تويتر">X</a>
+                <a href="#" aria-label="إنستغرام">📷</a>
+                <a href="#" aria-label="تيك توك">🎵</a>
+            </div>
+        </div>
+    </footer>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header"><h3>سلة التسوق</h3><button id="closeCart" class="close-btn">&times;</button></div>
+        <div class="cart-items" id="cartItems"><p class="empty-cart">سلة التسوق فارغة</p></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>المجموع:</span><span id="cartTotal">0.00 ر.س</span></div>
+            <button id="checkoutBtn" class="btn btn-primary btn-full">إتمام الشراء</button>
+        </div>
+    </aside>
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="toast" id="toast"></div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
